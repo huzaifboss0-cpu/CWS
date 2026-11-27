@@ -1,268 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyFlow Dashboard</title>
-  <!-- Bootstrap 5 CDN -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-  <!-- Bootstrap Icons for sidebar and UI icons -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    rel="stylesheet"
-  />
-  <style>
-    body {
-      background-color: #f8f9fa;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    /* Dark Purple Sidebar (Matches Figma styling) */
-    .sidebar {
-      background-color: #4a28a0;
-      color: #ffffff;
-      min-height: 100vh;
-    }
-    .sidebar .nav-link {
-      color: rgba(255, 255, 255, 0.75);
-      font-size: 0.95rem;
-      border-radius: 8px;
-      margin: 4px 0;
-      transition: all 0.2s;
-    }
-    .sidebar .nav-link:hover, .sidebar .nav-link.active {
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.15);
-    }
-    .sidebar-brand {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-    /* Cards and Table Adjustments */
-    .dashboard-card {
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    }
-    .table-container {
-      background-color: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    }
-    .resource-card {
-      border: none;
-      border-radius: 12px;
-      background-color: #eef1f6;
-      transition: transform 0.2s;
-    }
-    .resource-card:hover {
-      transform: translateY(-2px);
-    }
-    .btn-open {
-      background-color: #5c35c2;
-      color: #ffffff;
-      border: none;
-      font-weight: 500;
-    }
-    .btn-open:hover {
-      background-color: #452496;
-      color: #ffffff;
-    }
-    /* Grid specific to weekly timetable */
-    .timetable-grid td, .timetable-grid th {
-      padding: 12px;
-      font-size: 0.9rem;
-      border-color: #f1f3f5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyFlow - Student Study Planner</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root {
+  --sf-primary: #6c6bc9;
+  --sf-brand: #4b4f9e;
+  --sf-sidebar: #f1f1f8;
+  --sf-text: #2d3448;
+}
+body {
+  background: #fafafc;
+  color: var(--sf-text);
+}
+.sidebar {
+  background: var(--sf-sidebar);
+  min-height: 100vh;
+}
+.brand {
+  color: var(--sf-brand);
+  font-weight: 700;
+}
+.sidebar .nav-link {
+  color: var(--sf-text);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.4rem;
+}
+.sidebar .nav-link.active {
+  background: var(--sf-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-sf {
+  background: var(--sf-primary);
+  border-color: var(--sf-primary);
+  color: #fff;
+}
+.btn-sf:hover {
+  background: var(--sf-brand);
+  border-color: var(--sf-brand);
+  color: #fff;
+}
+.btn-outline-sf {
+  border-color: #d5d5e6;
+  color: #6b6f8a;
+}
+.btn-outline-sf.active {
+  background: var(--sf-primary);
+  border-color: var(--sf-primary);
+  color: #fff;
+}
+.stat-card {
+  border: 1px solid #e6e6ef;
+  background: #fff;
+}
+.stat-card h2 {
+  font-weight: 700;
+}
+.card-header {
+  background: #f3f3f8;
+}
+.progress {
+  height: 14px;
+}
+.progress-bar {
+  background: var(--sf-primary);
+}
+.page-section {
+  display: none;
+}
+.page-section.active {
+  display: block;
+}
+.timetable th,
+.timetable td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 1.1rem 0.5rem;
+}
+.timetable .break-cell {
+  background: #f5f5fa;
+  color: #8a8da3;
+}
+.resource-card {
+  background: #e4e4ea;
+  border: 1px solid #cfcfd8;
+}
+.progress-tile {
+  background: #dcdce2;
+  min-height: 150px;
+}
+.hero-title {
+  background: #f1e3ea;
+  letter-spacing: 1px;
+}
+@media (max-width: 767.98px) {
+  .sidebar {
+    min-height: auto;
+  }
+}
+</style>
 </head>
 <body>
+<div class="container-fluid">
+  <div class="row">
+    <aside class="col-md-3 col-lg-2 sidebar p-3">
+      <h3 class="brand mb-0">StudyFlow</h3>
+      <small class="text-secondary d-block mb-4">Student Study Planner</small>
+      <ul class="nav flex-column" id="sideNav">
+        <li class="nav-item"><a class="nav-link active" href="#" data-page="dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="tasks">My Tasks</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="timetable">Timetable</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="resources">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-page="progress">Progress</a></li>
+      </ul>
+    </aside>
 
-  <div class="container-fluid">
-    <div class="row">
-      <!-- Sidebar Column -->
-      <nav class="col-md-3 col-lg-2 sidebar d-md-block d-flex flex-column p-4">
-        <div class="sidebar-brand mb-4 d-flex align-items-center">
-          <i class="bi bi-mortarboard-fill me-2 fs-3"></i>
-          <span>StudyFlow</span>
-        </div>
-        <ul class="nav flex-column mb-auto">
-          <li class="nav-item">
-            <a href="#" class="nav-link py-2 px-3">
-              <i class="bi bi-house-door-fill me-2"></i> Dashboard
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#timetable" class="nav-link py-2 px-3">
-              <i class="bi bi-calendar3 me-2"></i> Weekly Timetable
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#" class="nav-link py-2 px-3">
-              <i class="bi bi-journal-check me-2"></i> Assignments
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#resources" class="nav-link active py-2 px-3">
-              <i class="bi bi-folder2-open me-2"></i> My Resources
-            </a>
-          </li>
-        </ul>
-        <hr class="text-white-50">
-        <div class="d-flex align-items-center px-2">
-          <i class="bi bi-person-circle fs-4 me-2"></i>
-          <span class="small fw-medium">User Profile</span>
-        </div>
-      </nav>
+    <main class="col-md-9 col-lg-10 p-4 p-lg-5">
 
-      <!-- Main Content Column -->
-      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5 py-4">
-        
-        <!-- Weekly Timetable Section (Top Frame) -->
-        <section id="timetable" class="mb-5">
-          <div class="table-container">
-            <h2 class="h4 fw-bold mb-4">Weekly Timetable</h2>
+      <section id="dashboard" class="page-section active">
+        <h1 class="fw-bold">Welcome to StudyFlow</h1>
+        <p class="text-secondary mb-4">Plan your studies, manage tasks and track your weekly progress.</p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card p-3 rounded h-100">
+              <p class="text-secondary mb-2">Total Tasks</p>
+              <h2 class="mb-0" id="totalTasks">12</h2>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card p-3 rounded h-100">
+              <p class="text-secondary mb-2">Completed Tasks</p>
+              <h2 class="mb-0" id="completedTasks">7</h2>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card p-3 rounded h-100">
+              <p class="text-secondary mb-2">Study Hours</p>
+              <h2 class="mb-0">8 hrs</h2>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card p-3 rounded h-100">
+              <p class="text-secondary mb-2">Pending Assignments</p>
+              <h2 class="mb-0">3</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header d-flex justify-content-between align-items-center py-3">
+            <h5 class="mb-0">Today's Tasks</h5>
+            <button class="btn btn-sf btn-sm">Add Task</button>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+              <div>
+                <div class="fw-semibold">Revise C programming basics</div>
+                <small class="text-secondary">Programming in C &bull; 1 hour</small>
+              </div>
+              <button class="btn btn-light btn-sm" disabled>Completed</button>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+              <div>
+                <div class="fw-semibold">Practice engineering mathematics</div>
+                <small class="text-secondary">Mathematics I &bull; 1 hour</small>
+              </div>
+              <button class="btn btn-sf btn-sm mark-done">Mark Done</button>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+              <div>
+                <div class="fw-semibold">Complete physics assignment</div>
+                <small class="text-secondary">Engineering Physics &bull; 45 minutes</small>
+              </div>
+              <button class="btn btn-sf btn-sm mark-done">Mark Done</button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h5 class="mb-3">Weekly Study Progress</h5>
+            <p class="text-secondary">You have studied 8 out of your 12-hour weekly goal.</p>
+            <div class="progress">
+              <div class="progress-bar" style="width: 67%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tasks" class="page-section">
+        <h1 class="fw-bold">My Tasks</h1>
+        <p class="text-secondary mb-4">Keep track of your college assignments and submission dates.</p>
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center py-3">
+            <h5 class="mb-0">College Assignments</h5>
+            <button class="btn btn-sf btn-sm">Add Task</button>
+          </div>
+          <div class="card-body">
+            <div class="mb-3 d-flex flex-wrap gap-2" id="taskFilters">
+              <button class="btn btn-sm btn-outline-sf active" data-filter="all">All (6)</button>
+              <button class="btn btn-sm btn-outline-sf" data-filter="pending">Pending (3)</button>
+              <button class="btn btn-sm btn-outline-sf" data-filter="completed">Completed (3)</button>
+            </div>
             <div class="table-responsive">
-              <table class="table timetable-grid align-middle text-center mb-0">
+              <table class="table align-middle">
                 <thead>
-                  <tr class="table-light">
-                    <th>Day</th>
-                    <th>9:00 AM</th>
-                    <th>10:30 AM</th>
-                    <th>12:00 PM</th>
-                    <th>1:30 PM</th>
-                    <th>3:00 PM</th>
+                  <tr>
+                    <th>Assignment</th>
+                    <th>Subject</th>
+                    <th>Due date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td class="fw-medium text-start">Monday</td>
-                    <td><span class="badge bg-secondary-subtle text-secondary py-2 px-3 rounded-pill">Subject 1</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-info-subtle text-info py-2 px-3 rounded-pill">Lab Session</span></td>
+                <tbody id="taskTable">
+                  <tr data-status="pending">
+                    <td>Complete physics assignment</td>
+                    <td>Engineering Physics</td>
+                    <td>28 Nov 2026</td>
+                    <td class="fw-bold">High</td>
+                    <td><span class="badge bg-light text-primary border">Pending</span></td>
                   </tr>
-                  <tr>
-                    <td class="fw-medium text-start">Tuesday</td>
-                    <td>—</td>
-                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-success-subtle text-success py-2 px-3 rounded-pill">Subject 3</span></td>
-                    <td>—</td>
+                  <tr data-status="pending">
+                    <td>Solve matrices worksheet</td>
+                    <td>Mathematics I</td>
+                    <td>30 Nov 2026</td>
+                    <td class="fw-bold">High</td>
+                    <td><span class="badge bg-light text-primary border">Pending</span></td>
                   </tr>
-                  <tr>
-                    <td class="fw-medium text-start">Wednesday</td>
-                    <td><span class="badge bg-secondary-subtle text-secondary py-2 px-3 rounded-pill">Subject 1</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-warning-subtle text-warning py-2 px-3 rounded-pill">Tutorial</span></td>
+                  <tr data-status="pending">
+                    <td>Prepare HTML practical</td>
+                    <td>Web Technology</td>
+                    <td>02 Dec 2026</td>
+                    <td>Medium</td>
+                    <td><span class="badge bg-light text-primary border">Pending</span></td>
                   </tr>
-                  <tr>
-                    <td class="fw-medium text-start">Thursday</td>
-                    <td>—</td>
-                    <td><span class="badge bg-success-subtle text-success py-2 px-3 rounded-pill">Subject 3</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-secondary-subtle text-secondary py-2 px-3 rounded-pill">Subject 1</span></td>
-                    <td>—</td>
+                  <tr data-status="completed">
+                    <td>Write C loop programs</td>
+                    <td>Programming in C</td>
+                    <td>25 Nov 2026</td>
+                    <td>Medium</td>
+                    <td><span class="badge bg-light text-secondary border">Completed</span></td>
                   </tr>
-                  <tr>
-                    <td class="fw-medium text-start">Friday</td>
-                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-success-subtle text-success py-2 px-3 rounded-pill">Subject 3</span></td>
-                    <td>—</td>
-                    <td><span class="badge bg-info-subtle text-info py-2 px-3 rounded-pill">Practical</span></td>
+                  <tr data-status="completed">
+                    <td>Submit lab observation book</td>
+                    <td>Basic Electrical Engineering</td>
+                    <td>24 Nov 2026</td>
+                    <td>Low</td>
+                    <td><span class="badge bg-light text-secondary border">Completed</span></td>
+                  </tr>
+                  <tr data-status="completed">
+                    <td>Write communication report</td>
+                    <td>English Communication</td>
+                    <td>23 Nov 2026</td>
+                    <td>Low</td>
+                    <td><span class="badge bg-light text-secondary border">Completed</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- My Resources Section (Right/Bottom Frame) -->
-        <section id="resources" class="dashboard-card bg-white p-4">
-          <div class="text-center mb-4">
-            <h2 class="h4 fw-bold mb-1">My Resources</h2>
-            <p class="text-muted small">Find all your study material in one place.</p>
+      <section id="timetable" class="page-section">
+        <h1 class="fw-bold">Weekly Timetable</h1>
+        <p class="text-secondary mb-4">Plan your study time from Monday to Friday.</p>
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center py-3">
+            <h5 class="mb-0">Study Schedule</h5>
+            <button class="btn btn-sf btn-sm">Edit Timetable</button>
           </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered timetable mb-0">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-semibold">5:00 &ndash; 6:00 PM</td>
+                    <td>Programming in C</td>
+                    <td>Mathematics I</td>
+                    <td>Engineering Physics</td>
+                    <td>Programming in C</td>
+                    <td>Mathematics I</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">6:00 &ndash; 6:15 PM</td>
+                    <td class="break-cell">Break</td>
+                    <td class="break-cell">Break</td>
+                    <td class="break-cell">Break</td>
+                    <td class="break-cell">Break</td>
+                    <td class="break-cell">Break</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">6:15 &ndash; 7:15 PM</td>
+                    <td>Mathematics I</td>
+                    <td>Engineering Physics</td>
+                    <td>Web Technology</td>
+                    <td>Basic Electrical Engineering</td>
+                    <td>Web Technology</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">7:15 &ndash; 7:45 PM</td>
+                    <td>C programming practice</td>
+                    <td>Maths worksheet</td>
+                    <td>Physics assignment</td>
+                    <td>Lab record work</td>
+                    <td>Weekly revision</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-secondary small mt-3 mb-0">Keep your books ready before each session. Use weekends for extra revision.</p>
+          </div>
+        </div>
+      </section>
 
-          <div class="row g-4 justify-content-center">
-            <!-- Resource Item 1 -->
-            <div class="col-sm-6 col-md-4">
-              <div class="card resource-card p-4 h-100 text-center">
-                <i class="bi bi-code-square fs-1 mb-2 text-primary"></i>
-                <h3 class="h6 fw-bold mb-1">Computer Programming</h3>
-                <p class="text-muted small mb-3">Notes and Practice</p>
-                <a href="#" class="btn btn-open py-2 w-100">Open Now</a>
-              </div>
-            </div>
-            <!-- Resource Item 2 -->
-            <div class="col-sm-6 col-md-4">
-              <div class="card resource-card p-4 h-100 text-center">
-                <i class="bi bi-calculator fs-1 mb-2 text-success"></i>
-                <h3 class="h6 fw-bold mb-1">Mathematics</h3>
-                <p class="text-muted small mb-3">Resource Name</p>
-                <a href="#" class="btn btn-open py-2 w-100">Open Now</a>
-              </div>
-            </div>
-            <!-- Resource Item 3 -->
-            <div class="col-sm-6 col-md-4">
-              <div class="card resource-card p-4 h-100 text-center">
-                <i class="bi bi-cpu fs-1 mb-2 text-warning"></i>
-                <h3 class="h6 fw-bold mb-1">Subject Title</h3>
-                <p class="text-muted small mb-3">Material & Notes</p>
-                <a href="#" class="btn btn-open py-2 w-100">Open Now</a>
-              </div>
+      <section id="resources" class="page-section">
+        <div class="text-center mb-4">
+          <h1 class="fw-bold">My Resources</h1>
+          <h5 class="mt-4">Find all your study material in one place</h5>
+        </div>
+
+        <input type="text" id="resourceSearch" class="form-control form-control-lg mb-4" placeholder="Search notes, subjects ...">
+
+        <div class="row g-4 mb-5" id="resourceCards">
+          <div class="col-md-4 resource-item">
+            <div class="resource-card rounded p-4 text-center h-100">
+              <p class="mb-1">C programming</p>
+              <p class="mb-3">Notes and Practice</p>
+              <button class="btn btn-primary w-100 fw-semibold">Open Notes</button>
             </div>
           </div>
-
-          <!-- Recently Added Attached Files Row -->
-          <div class="mt-5 border-top pt-4">
-            <h4 class="h6 fw-bold text-uppercase text-muted mb-3">Recently Added Attachments</h4>
-            <div class="row g-3">
-              <div class="col-md-6 col-lg-4">
-                <div class="d-flex align-items-start p-3 bg-light rounded-3 border">
-                  <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-3"></i>
-                  <div>
-                    <h5 class="small fw-bold mb-1 text-truncate">7-C Loops Notes.pdf</h5>
-                    <p class="mb-0 text-muted extra-small">C Programming</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6 col-lg-4">
-                <div class="d-flex align-items-start p-3 bg-light rounded-3 border">
-                  <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-3"></i>
-                  <div>
-                    <h5 class="small fw-bold mb-1 text-truncate">Unit-2 Matrices.pdf</h5>
-                    <p class="mb-0 text-muted extra-small">Mathematics</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6 col-lg-4">
-                <div class="d-flex align-items-start p-3 bg-light rounded-3 border">
-                  <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-3"></i>
-                  <div>
-                    <h5 class="small fw-bold mb-1 text-truncate">DA-II System.pdf</h5>
-                    <p class="mb-0 text-muted extra-small">Database/General</p>
-                  </div>
-                </div>
-              </div>
+          <div class="col-md-4 resource-item">
+            <div class="resource-card rounded p-4 text-center h-100">
+              <p class="mb-1">Mathematics</p>
+              <p class="mb-3">Notes and Practice</p>
+              <button class="btn btn-primary w-100 fw-semibold">Open Notes</button>
             </div>
           </div>
+          <div class="col-md-4 resource-item">
+            <div class="resource-card rounded p-4 text-center h-100">
+              <p class="mb-1">CAO</p>
+              <p class="mb-3">Notes and Practice</p>
+              <button class="btn btn-primary w-100 fw-semibold">Open Notes</button>
+            </div>
+          </div>
+        </div>
 
-        </section>
+        <h4 class="mb-3">Recently Added</h4>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Resource name</th>
+                <th>Subject</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>C Loops Notes.pdf</td>
+                <td>C Programming</td>
+              </tr>
+              <tr>
+                <td>Matrices Practice Sheet.pdf</td>
+                <td>Mathematics I</td>
+              </tr>
+              <tr>
+                <td>CAO Unit 1 Notes.pdf</td>
+                <td>CAO</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      </main>
-    </div>
+      <section id="progress" class="page-section">
+        <div class="text-center mb-4">
+          <h2 class="hero-title d-inline-block px-5 py-3 rounded">MY PROGRESS</h2>
+          <h5 class="mt-4">Track your Weekly Study Progress</h5>
+        </div>
+
+        <div class="row justify-content-center g-4 mb-5">
+          <div class="col-md-5 col-lg-4">
+            <div class="progress-tile rounded p-4 d-flex flex-column justify-content-center h-100">
+              <h4 class="fw-bold mb-1">12</h4>
+              <h5 class="mb-0" style="color:#d78fb0;">Task Completed</h5>
+            </div>
+          </div>
+          <div class="col-md-5 col-lg-4">
+            <div class="progress-tile rounded p-4 d-flex flex-column justify-content-center h-100">
+              <h4 class="fw-bold mb-1">8 hrs</h4>
+              <h5 class="mb-0 text-primary">Study Time</h5>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="mb-3">Weekly Goals</h4>
+        <div class="p-3 rounded mb-5" style="background:#dcdce2;">
+          <p class="mb-2">70 % Completed</p>
+          <div class="progress">
+            <div class="progress-bar" style="width: 70%"></div>
+          </div>
+        </div>
+
+        <h4 class="fst-italic mb-3">Subject Progress</h4>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><span>Programming in C</span><span>80%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 80%"></div></div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><span>Mathematics I</span><span>65%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 65%"></div></div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><span>CAO</span><span>60%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 60%"></div></div>
+        </div>
+      </section>
+
+    </main>
   </div>
+</div>
 
-  <!-- Bootstrap JS (optional but helpful) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const navLinks = document.querySelectorAll('#sideNav .nav-link');
+const pages = document.querySelectorAll('.page-section');
+
+navLinks.forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    navLinks.forEach(function (l) { l.classList.remove('active'); });
+    pages.forEach(function (p) { p.classList.remove('active'); });
+    link.classList.add('active');
+    document.getElementById(link.dataset.page).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.mark-done').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    btn.textContent = 'Completed';
+    btn.classList.remove('btn-sf');
+    btn.classList.add('btn-light');
+    btn.disabled = true;
+    const counter = document.getElementById('completedTasks');
+    counter.textContent = parseInt(counter.textContent, 10) + 1;
+  });
+});
+
+const filterButtons = document.querySelectorAll('#taskFilters button');
+const taskRows = document.querySelectorAll('#taskTable tr');
+
+filterButtons.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    filterButtons.forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    taskRows.forEach(function (row) {
+      row.style.display = (filter === 'all' || row.dataset.status === filter) ? '' : 'none';
+    });
+  });
+});
+
+document.getElementById('resourceSearch').addEventListener('input', function (e) {
+  const term = e.target.value.toLowerCase();
+  document.querySelectorAll('.resource-item').forEach(function (card) {
+    card.style.display = card.textContent.toLowerCase().includes(term) ? '' : 'none';
+  });
+});
+</script>
 </body>
 </html>
