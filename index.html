@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow Dashboard</title>
+  <!-- Bootstrap 5 CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons for sidebar and UI icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    /* Dark Purple Sidebar (Matches Figma styling) */
+    .sidebar {
+      background-color: #4a28a0;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.95rem;
+      border-radius: 8px;
+      margin: 4px 0;
+      transition: all 0.2s;
+    }
+    .sidebar .nav-link:hover, .sidebar .nav-link.active {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+    .sidebar-brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    /* Cards and Table Adjustments */
+    .dashboard-card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .table-container {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .resource-card {
+      border: none;
+      border-radius: 12px;
+      background-color: #eef1f6;
+      transition: transform 0.2s;
+    }
+    .resource-card:hover {
+      transform: translateY(-2px);
+    }
+    .btn-open {
+      background-color: #5c35c2;
+      color: #ffffff;
+      border: none;
+      font-weight: 500;
+    }
+    .btn-open:hover {
+      background-color: #452496;
+      color: #ffffff;
+    }
+    /* Grid specific to weekly timetable */
+    .timetable-grid td, .timetable-grid th {
+      padding: 12px;
+      font-size: 0.9rem;
+      border-color: #f1f3f5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar Column -->
+      <nav class="col-md-3 col-lg-2 sidebar d-md-block d-flex flex-column p-4">
+        <div class="sidebar-brand mb-4 d-flex align-items-center">
+          <i class="bi bi-mortarboard-fill me-2 fs-3"></i>
+          <span>StudyFlow</span>
+        </div>
+        <ul class="nav flex-column mb-auto">
+          <li class="nav-item">
+            <a href="#" class="nav-link py-2 px-3">
+              <i class="bi bi-house-door-fill me-2"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#timetable" class="nav-link py-2 px-3">
+              <i class="bi bi-calendar3 me-2"></i> Weekly Timetable
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link py-2 px-3">
+              <i class="bi bi-journal-check me-2"></i> Assignments
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#resources" class="nav-link active py-2 px-3">
+              <i class="bi bi-folder2-open me-2"></i> My Resources
+            </a>
+          </li>
+        </ul>
+        <hr class="text-white-50">
+        <div class="d-flex align-items-center px-2">
+          <i class="bi bi-person-circle fs-4 me-2"></i>
+          <span class="small fw-medium">User Profile</span>
+        </div>
+      </nav>
+
+      <!-- Main Content Column -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5 py-4">
+        
+        <!-- Weekly Timetable Section (Top Frame) -->
+        <section id="timetable" class="mb-5">
+          <div class="table-container">
+            <h2 class="h4 fw-bold mb-4">Weekly Timetable</h2>
+            <div class="table-responsive">
+              <table class="table timetable-grid align-middle text-center mb-0">
+                <thead>
+                  <tr class="table-light">
+                    <th>Day</th>
+                    <th>9:00 AM</th>
+                    <th>10:30 AM</th>
+                    <th>12:00 PM</th>
+                    <th>1:30 PM</th>
+                    <th>3:00 PM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-medium text-start">Monday</td>
+                    <td><span class="badge bg-secondary-subtle text-secondary py-2 px-3 rounded-pill">Subject 1</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-info-subtle text-info py-2 px-3 rounded-pill">Lab Session</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium text-start">Tuesday</td>
+                    <td>—</td>
+                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-success-subtle text-success py-2 px-3 rounded-pill">Subject 3</span></td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium text-start">Wednesday</td>
+                    <td><span class="badge bg-secondary-subtle text-secondary py-2 px-3 rounded-pill">Subject 1</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-warning-subtle text-warning py-2 px-3 rounded-pill">Tutorial</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium text-start">Thursday</td>
+                    <td>—</td>
+                    <td><span class="badge bg-success-subtle text-success py-2 px-3 rounded-pill">Subject 3</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-secondary-subtle text-secondary py-2 px-3 rounded-pill">Subject 1</span></td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium text-start">Friday</td>
+                    <td><span class="badge bg-primary-subtle text-primary py-2 px-3 rounded-pill">Subject 2</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-success-subtle text-success py-2 px-3 rounded-pill">Subject 3</span></td>
+                    <td>—</td>
+                    <td><span class="badge bg-info-subtle text-info py-2 px-3 rounded-pill">Practical</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Resources Section (Right/Bottom Frame) -->
+        <section id="resources" class="dashboard-card bg-white p-4">
+          <div class="text-center mb-4">
+            <h2 class="h4 fw-bold mb-1">My Resources</h2>
+            <p class="text-muted small">Find all your study material in one place.</p>
+          </div>
+
+          <div class="row g-4 justify-content-center">
+            <!-- Resource Item 1 -->
+            <div class="col-sm-6 col-md-4">
+              <div class="card resource-card p-4 h-100 text-center">
+                <i class="bi bi-code-square fs-1 mb-2 text-primary"></i>
+                <h3 class="h6 fw-bold mb-1">Computer Programming</h3>
+                <p class="text-muted small mb-3">Notes and Practice</p>
+                <a href="#" class="btn btn-open py-2 w-100">Open Now</a>
+              </div>
+            </div>
+            <!-- Resource Item 2 -->
+            <div class="col-sm-6 col-md-4">
+              <div class="card resource-card p-4 h-100 text-center">
+                <i class="bi bi-calculator fs-1 mb-2 text-success"></i>
+                <h3 class="h6 fw-bold mb-1">Mathematics</h3>
+                <p class="text-muted small mb-3">Resource Name</p>
+                <a href="#" class="btn btn-open py-2 w-100">Open Now</a>
+              </div>
+            </div>
+            <!-- Resource Item 3 -->
+            <div class="col-sm-6 col-md-4">
+              <div class="card resource-card p-4 h-100 text-center">
+                <i class="bi bi-cpu fs-1 mb-2 text-warning"></i>
+                <h3 class="h6 fw-bold mb-1">Subject Title</h3>
+                <p class="text-muted small mb-3">Material & Notes</p>
+                <a href="#" class="btn btn-open py-2 w-100">Open Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recently Added Attached Files Row -->
+          <div class="mt-5 border-top pt-4">
+            <h4 class="h6 fw-bold text-uppercase text-muted mb-3">Recently Added Attachments</h4>
+            <div class="row g-3">
+              <div class="col-md-6 col-lg-4">
+                <div class="d-flex align-items-start p-3 bg-light rounded-3 border">
+                  <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-3"></i>
+                  <div>
+                    <h5 class="small fw-bold mb-1 text-truncate">7-C Loops Notes.pdf</h5>
+                    <p class="mb-0 text-muted extra-small">C Programming</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="d-flex align-items-start p-3 bg-light rounded-3 border">
+                  <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-3"></i>
+                  <div>
+                    <h5 class="small fw-bold mb-1 text-truncate">Unit-2 Matrices.pdf</h5>
+                    <p class="mb-0 text-muted extra-small">Mathematics</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="d-flex align-items-start p-3 bg-light rounded-3 border">
+                  <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-3"></i>
+                  <div>
+                    <h5 class="small fw-bold mb-1 text-truncate">DA-II System.pdf</h5>
+                    <p class="mb-0 text-muted extra-small">Database/General</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (optional but helpful) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
